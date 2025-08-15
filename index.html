@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OpenCart Pro</title>
+  <meta name="description" content="Demo e-commerce app with performance and responsiveness" />
+  <link rel="icon" href="/public/icons/favicon.ico" />
+  <link rel="preload" href="/public/images/hero@1x.jpg" as="image" />
+  <style>
+    /* small critical CSS */
+    :root{--bg:#071021;--card:#0f1724;--muted:#9fb0c0;--accent:#6ee7ff;--radius:12px}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{background:linear-gradient(180deg,#041025 0%,#071021 100%);color:#e6f0f6;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    header{width:min(1100px,92%);margin:14px auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{font-weight:700;font-size:1.05rem}
+    nav ul{display:flex;gap:12px;list-style:none;padding:0;margin:0;align-items:center}
+    .btn{background:linear-gradient(180deg,#102233,#071021);padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);display:inline-flex;gap:8px;align-items:center}
+    main{width:min(1100px,92%);margin:18px auto}
+    footer{width:min(1100px,92%);margin:40px auto;color:var(--muted);font-size:0.9rem}
+    .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0)}
+  </style>
+
+  <link rel="stylesheet" href="/src/styles/styles.css" />
+  <script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="false">OpenCart Pro</div>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a data-link href="/">Home</a></li>
+        <li><a data-link href="/products">Products</a></li>
+        <li><a data-link href="/cart" id="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+        <li><button id="mobile-menu-btn" aria-expanded="false" class="btn">☰</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1" role="main">
+    <!-- content injected by app.js -->
+  </main>
+
+  <footer>
+    © <span id="year"></span> OpenCart Pro — Demo. Built with HTML/CSS/JS.
+  </footer>
+
+  <script type="module" src="/src/app.js" defer></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
